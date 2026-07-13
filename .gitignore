@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDEs
+.vscode/
+.idea/
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Mypy
+.mypy_cache/
+
+# Ruff
+.ruff_cache/
+
+# Pyright
+.pyright/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log
+
+# SQLite
+*.sqlite3
+*.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Cache
+.cache/
+
+# Uvicorn
+uvicorn.log
+
+# Coverage
+.coverage.*
+coverage.xml
+
+# Secrets
+*.pem
+*.key
+*.crt
+
+# Render
+.render/
+
+# VS Code test settings
+.history/
