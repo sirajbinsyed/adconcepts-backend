@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from database import db
 from email_service import send_email_async
 from pydantic import BaseModel, EmailStr
+from fastapi.middleware.cors import CORSMiddleware
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -13,6 +14,21 @@ async def lifespan(app: FastAPI):
     await db.disconnect()
 
 app = FastAPI(title="Email Sender Service", lifespan=lifespan)
+
+
+ 
+# --- CORS FIX ---
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://adconcepts.in",
+        "https://www.adconcepts.in",
+    ],
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "OPTIONS"],
+    allow_headers=["*"],
+)
+# --- END CORS FIX ---
 
 class CustomerCreate(BaseModel):
     email: EmailStr
