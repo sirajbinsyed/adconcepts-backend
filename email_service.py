@@ -1,31 +1,35 @@
-from fastapi_mail import FastMail, MessageSchema, ConnectionConfig, MessageType
+import httpx
 from config import settings
 
-conf = ConnectionConfig(
-    MAIL_USERNAME=settings.MAIL_USERNAME,
-    MAIL_PASSWORD=settings.MAIL_PASSWORD,
-    MAIL_FROM=settings.MAIL_FROM,
-    MAIL_PORT=settings.MAIL_PORT,
-    MAIL_SERVER=settings.MAIL_SERVER,
-    MAIL_FROM_NAME=settings.MAIL_FROM_NAME,
-    MAIL_STARTTLS=True,
-    MAIL_SSL_TLS=False,
-    USE_CREDENTIALS=True,
-    VALIDATE_CERTS=True
-)
-
 async def send_email_async(subject: str, email_to: str, body: str):
-    message = MessageSchema(
-        subject=subject,
-        recipients=[email_to],
-        body=body,
-        subtype=MessageType.html
-    )
+    """
+    Sends an email using the Resend HTTP API.
+    This works on Render's free tier because it uses port 443 (HTTPs) instead of SMTP ports.
+    """
+    url = "https://api.resend.com/emails"
+    headers = {
+        "Authorization": f"Bearer {settings.RESEND_API_KEY}",
+        "Content-Type": "application/json"
+    }
+    data = {
+        "from": settings.MAIL_FROM,
+        "to": [email_to],
+        "subject": subject,
+        "html": body
+    }
     
-    fm = FastMail(conf)
-    try:
-        await fm.send_message(message)
-        return True
-    except Exception as e:
-        print(f"Error sending email to {email_to}: {e}")
-        return False
+    async with httpx.AsyncClient() as client:
+        try:
+            response = await client.post(url, headers=headers, json=data)
+            
+            # Raise an error if the HTTP request returned an unsuccessful status code
+            response.raise_for_status()
+            
+            print(f"Email successfully sent to {email_to}")
+            return True
+        except httpx.HTTPStatusError as exc:
+            print(f"HTTP error sending email to {email_to}: {exc.response.text}")
+            return False
+        except Exception as e:
+            print(f"Error sending email to {email_to}: {e}")
+            return False

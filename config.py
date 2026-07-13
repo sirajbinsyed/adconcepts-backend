@@ -2,17 +2,14 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     # Database
-    DATABASE_URL: str = "postgresql://user:password@localhost:5432/ad-mails"
+    DATABASE_URL: str = "postgresql://postgres:pass@localhost:5432/ad-mails"
     
-    # Mail Settings
-    MAIL_USERNAME: str = ""
-    MAIL_PASSWORD: str = ""
-    MAIL_FROM: str = ""
-    MAIL_PORT: int = 587
-    MAIL_SERVER: str = "smtp.gmail.com"
-    MAIL_FROM_NAME: str = "Ad Mails"
+    # Mail Settings (Resend API)
+    RESEND_API_KEY: str = "re_UasDaCZt_9zoboDHRHzZwCPvVguubUKAS"
+    MAIL_FROM: str = "Choisir Craft <noreply@choisircraft.com>"# Change this to your verified domain e.g. info@adconcepts.in
     
     class Config:
         env_file = ".env"
+        extra = "ignore"
 
 settings = Settings()
